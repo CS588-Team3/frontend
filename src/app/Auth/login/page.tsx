@@ -1,6 +1,11 @@
 'use client'                     // NEED THIS to be able to embed HTML in TSX file
 import React from 'react';
 import Link from 'next/link';
+import axios from 'axios';
+
+const instance = axios.create({
+  baseURL: 'https://hs26y2i773.execute-api.us-east-1.amazonaws.com/initial',
+});
 
 
 

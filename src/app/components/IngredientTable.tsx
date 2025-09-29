@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FaEdit } from "react-icons/fa";
 import { RiDeleteBin5Fill } from "react-icons/ri";
+import Link from 'next/link';
 
 export default function IngredientTable() {
     const [isLoading, setIsLoading] = useState(true);
@@ -43,9 +44,9 @@ export default function IngredientTable() {
                             <button className="bg-amber-950 hover:bg-amber-500 text-white px-3 py-1 rounded">
                                 View Recipe
                             </button>
-                            <button className="text-2xl text-amber-950 hover:text-amber-500">
+                            <Link href="/user/editFood" className="text-2xl text-amber-950 hover:text-amber-500">
                                 <FaEdit />
-                            </button>
+                            </Link>
                             <button className="text-2xl text-amber-950 hover:text-amber-500">
                                 <RiDeleteBin5Fill />
                             </button>
@@ -61,9 +62,9 @@ export default function IngredientTable() {
                             <button className="bg-amber-950 hover:bg-amber-500 text-white px-3 py-1 rounded">
                                 View Recipe
                             </button>
-                            <button className="text-2xl text-amber-950 hover:text-amber-500">
+                            <Link href="/user/editFood" className="text-2xl text-amber-950 hover:text-amber-500">
                                 <FaEdit />
-                            </button>
+                            </Link>
                             <button className="text-2xl text-amber-950 hover:text-amber-500">
                                 <RiDeleteBin5Fill />
                             </button>
