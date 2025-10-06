@@ -9,6 +9,9 @@ const instance = axios.create({
     baseURL: 'https://hs26y2i773.execute-api.us-east-1.amazonaws.com/initial',
 });
 
+// const instance = axios.create({
+//   baseURL: 'https://sw77524xya.execute-api.us-east-1.amazonaws.com/dev',
+// });
 
 export default function CreateAccountForm() {
     const router = useRouter();
@@ -113,7 +116,7 @@ export default function CreateAccountForm() {
                     className="mt-2 block w-full px-3 py-2 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500"
                 />
             </div>
-            <div className='mb-3'>
+            {/* <div className='mb-3'>
                 <label htmlFor="password" className="text-gray-800">Re-Enter Password</label>
                 <input
                     type="repassword"
@@ -122,7 +125,7 @@ export default function CreateAccountForm() {
                     required
                     className="mt-2 block w-full px-3 py-2 border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500"
                 />
-            </div>
+            </div> */}
             <button type="submit" className="w-full bg-amber-950 text-white py-2 px-4 rounded-3xl hover:bg-amber-600 focus:outline-none">
                 Create Account
             </button>

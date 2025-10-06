@@ -3,12 +3,15 @@
 import Link from 'next/link';
 import { IoNotifications } from "react-icons/io5";
 import { IoMenu } from "react-icons/io5";
+import { signOut } from "aws-amplify/auth";
 import React, { useState } from 'react';
+import { useRouter } from "next/navigation";
 
 
 
 
 export default function Header() {
+  const router = useRouter();
   const [isOpenNotification, setIsOpenNotification] = useState(false);
   const handleClickNotificaiton = () => {
     setIsOpen(!isOpenNotification);
@@ -17,6 +20,17 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const handleClickMenu = () => {
     setIsOpen(!isOpen);
+  };
+
+  const handleSignOut = async () => {
+    try {
+      await signOut(); // Sign out from AWS Cognito
+      console.log("User signed out successfully.");
+      router.push("/"); // Redirect to login page
+    } catch (error) {
+      console.error("Error signing out:", error);
+      alert("Failed to log out. Please try again.");
+    }
   };
 
   return (
@@ -47,7 +61,9 @@ export default function Header() {
                     <Link href="/meal">Meals</Link>
                   </li>
                   <li className="px-4 py-2 hover:bg-gray-200">
-                    <button className="w-full text-left">Logout</button>
+                    <button 
+                    onClick={handleSignOut}
+                    className="w-full text-left">Logout</button>
                   </li>
                 </ul>
               </div>
