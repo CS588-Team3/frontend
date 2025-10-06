@@ -22,7 +22,11 @@ export default function UserPage() {
             <Header />
 
             <main className="flex items-start justify-center pt-24 pb-10">
+                <div >
+                <h2 className="text-2xl font-bold text-gray-800 mb-4">Hi {userId ? userId : "User"}</h2>
+                </div>
                 <div className="w-full max-w-4xl bg-white shadow-xl rounded-lg p-6">
+                    
                     <div className="flex items-center justify-between mb-4">
                         <h2 className="text-2xl font-bold text-gray-800 mb-4">My Food List</h2>
                         <Link

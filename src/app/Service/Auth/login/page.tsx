@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { signIn, getCurrentUser  } from "aws-amplify/auth";
+import { signIn, getCurrentUser } from "aws-amplify/auth";
 import { useRouter } from "next/navigation";
 import Link from 'next/link';
+import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 import axios from 'axios';
 
 const instance = axios.create({
@@ -12,9 +13,10 @@ const instance = axios.create({
 
 export default function LogInPage() {
   const router = useRouter();
-  
+
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -29,22 +31,22 @@ export default function LogInPage() {
       // Step 1: Sign in with AWS Cognito
       await signIn({ username: email, password });
 
-        const currentUser = await getCurrentUser();
-        const userId = currentUser.userId; //retrieve userID from Cognito 
-        console.log("User signed in with ID:", userId);
+      const currentUser = await getCurrentUser();
+      const userId = currentUser.userId; //retrieve userID from Cognito 
+      console.log("User signed in with ID:", userId);
 
       // Step 2: Redirect to user dashboard
-      setMessage("✅ Login successful! Redirecting...");
-      setTimeout(() => router.push(`/Service/user?userID=${encodeURIComponent(userId)}`), 1500);
+      setMessage("Login successful! Redirecting...");
+      setTimeout(() => router.push(`/Service/user?userId=${encodeURIComponent(userId)}`), 1500);
     } catch (error: any) {
       console.error("Login error:", error);
 
       if (error.name === "UserNotConfirmedException") {
-        setMessage("⚠️ Please verify your email before logging in.");
+        setMessage("Please verify your email before logging in.");
       } else if (error.name === "NotAuthorizedException") {
-        setMessage("❌ Incorrect email or password.");
+        setMessage("Incorrect email or password.");
       } else if (error.name === "UserNotFoundException") {
-        setMessage("⚠️ No account found with this email.");
+        setMessage("No account found with this email.");
       } else {
         setMessage(error.message || "An unknown error occurred.");
       }
@@ -55,7 +57,7 @@ export default function LogInPage() {
 
   return (
     <div className="bg-amber-200 p-8 flex flex-col justify-center items-center min-h-screen">
-      <form 
+      <form
         onSubmit={handleLogin}
         className="max-w-md w-full bg-white p-6 shadow-md rounded"
       >
@@ -72,15 +74,24 @@ export default function LogInPage() {
           />
         </div>
 
-        <div className='mb-3'>
-          <label htmlFor="password" className="text-gray-800">Password</label>
+      
+        <div className="mb-3 relative">
+          <label htmlFor="password" className="text-gray-800">
+            Password
+          </label>
           <input
-            type="password"
+            type={showPassword ? "text" : "password"}
             id="password"
             name="password"
             required
-            className="mt-2 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500"
+            className="mt-2 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 pr-10"
           />
+          <span
+            className="absolute right-3 top-1/2  cursor-pointer text-gray-500 mt-1"
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? <FaRegEyeSlash style={{ fontSize: '24px' }} /> : <FaRegEye style={{ fontSize: '24px' }}/> }
+          </span>
         </div>
 
         <button
