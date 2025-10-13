@@ -37,7 +37,7 @@ export default function LogInPage() {
 
       // Step 2: Redirect to user dashboard
       setMessage("Login successful! Redirecting...");
-      setTimeout(() => router.push(`/Service/user?userId=${encodeURIComponent(userId)}`), 1500);
+      setTimeout(() => router.push(`/Service/Food?userId=${encodeURIComponent(userId)}`), 1500);
     } catch (error: any) {
       console.error("Login error:", error);
 

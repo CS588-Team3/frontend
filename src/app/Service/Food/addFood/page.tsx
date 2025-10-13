@@ -2,21 +2,43 @@
 import Link from 'next/link';
 import React, { useState, useEffect } from 'react';
 import { IoChevronBackCircleOutline } from "react-icons/io5";
+import { useSearchParams, useRouter } from "next/navigation";
+import axios from "axios";
 
-export default function HomePage() {
+const instance = axios.create({
+    baseURL: 'https://2npan3t75m.execute-api.us-east-1.amazonaws.com/dev',
+});
 
+
+export default function AddFoodPage() {
+
+    const searchParams = useSearchParams();
+    const router = useRouter();
+    const [userId, setUserId] = useState<string | null>(null);
+    const [formData, setFormData] = useState({
+        category: "",
+        name: "",
+        quantity: 0,
+        unit: "",
+        expire_date: ""
+    });
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
+    // add here
+
+    //if (!userId) return <div>Loading...</div>;
     return (
 
         <div className="bg-amber-50 min-h-screen py-10 flex flex-col items-center gap-6">
             {/* Back button */}
             <div className="w-full max-w-4xl flex">
-                <Link
-                    href="/user"
+                <button
                     className="flex items-center gap-2 bg-amber-950 hover:bg-amber-500 text-white px-3 py-1 rounded w-fit"
+                    onClick={() => router.back()}
                 >
                     <IoChevronBackCircleOutline className="text-xl" />
                     Back to Food List
-                </Link>
+                </button>
             </div>
 
             {/* Add Food card */}
@@ -28,6 +50,19 @@ export default function HomePage() {
                 <div className="flex items-center justify-between mb-4">
                     <h2 className="text-2xl font-bold text-gray-800">Add Food</h2>
                 </div>
+                <label>Category: </label>
+                <select
+                    name="Unit"
+                    // value={formData.Unit}
+                    // onChange={handleChange}
+                    className="border rounded-md p-2 w-full mb-4"
+                >
+                    <option value="">Select Category</option>
+                    <option value="kg">Fruit</option>
+                    <option value="g">Vegetable</option>
+                    <option value="lb">Meat</option>
+                    <option value="oz">Seafood</option>
+                </select>
                 <label>Name: </label>
                 <input
                     type="text"

@@ -1,6 +1,6 @@
 'use client'                     // NEED THIS to be able to embed HTML in TSX file
 import React, { useState } from 'react';
-import CreateAccountForm from './components/ui/createAccountForm'
+import CreateAccountForm from './Components/ui/createAccountForm'
 
 import axios from 'axios';
 import Link from 'next/link';

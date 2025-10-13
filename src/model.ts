@@ -14,25 +14,23 @@ export class User {
     }
 }
 
-export class Ingredient {
+export class Food {
     ingredientID: string;
-    userID: string;
     ingredientName: string;
     ingredientCategory: string;
-    purchaseDate: Date;
+    createDate: Date;
     expirationDate: Date;
     quantity: number;
     qtyUnit: string;
 
-    constructor(id: string, userID: string, ingredientName: string, ingredientCategory: string, purchaseDate: Date, expirationDate: Date, quantity: number, qtyUnit: string) {
+    constructor(id: string,  name: string, category: string, created_at: Date, expire_date: Date, quantity: number, unit: string) {
         this.ingredientID = id;
-        this.userID = 
-        this.ingredientName = ingredientName;
-        this.ingredientCategory = ingredientCategory;
-        this.purchaseDate = purchaseDate;
-        this.expirationDate = expirationDate;
+        this.ingredientName = name;
+        this.ingredientCategory = category;
+        this.createDate = created_at;
+        this.expirationDate = expire_date;
         this.quantity = quantity;
-        this.qtyUnit = qtyUnit;
+        this.qtyUnit = unit;
     }
 }
 
@@ -41,11 +39,11 @@ export class Recipe {
     recipeName: string;
     recipeDescription: string;
     recipeInstruction: Date;
-    ingredient: Ingredient;
+    ingredient: Food;
     quantity: number;
     qtyUnit: string;
 
-    constructor(id: string, recipeName: string, recipeDescription: string, recipeInstruction: Date, ingredient: Ingredient, quantity: number, qtyUnit: string) {
+    constructor(id: string, recipeName: string, recipeDescription: string, recipeInstruction: Date, ingredient: Food, quantity: number, qtyUnit: string) {
         this.recipeID = id;
         this.recipeName = recipeName;
         this.recipeDescription = recipeDescription;
