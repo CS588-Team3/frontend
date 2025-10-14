@@ -1,15 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { signIn, getCurrentUser } from "aws-amplify/auth";
+import { signOut, signIn, getCurrentUser } from "aws-amplify/auth";
 import { useRouter } from "next/navigation";
 import Link from 'next/link';
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
-import axios from 'axios';
 
-const instance = axios.create({
-  baseURL: 'https://sw77524xya.execute-api.us-east-1.amazonaws.com/dev',
-});
 
 export default function LogInPage() {
   const router = useRouter();
@@ -28,28 +24,36 @@ export default function LogInPage() {
     const password = String(formData.get("password"));
 
     try {
+      await signOut({ global: true }).catch(() => {});
       // Step 1: Sign in with AWS Cognito
       await signIn({ username: email, password });
 
       const currentUser = await getCurrentUser();
       const userId = currentUser.userId; //retrieve userID from Cognito 
       console.log("User signed in with ID:", userId);
+      // Save to localStorage
+      //localStorage.setItem("userId", userId);
 
       // Step 2: Redirect to user dashboard
       setMessage("Login successful! Redirecting...");
-      setTimeout(() => router.push(`/Service/Food?userId=${encodeURIComponent(userId)}`), 1500);
-    } catch (error: any) {
+      //setTimeout(() => router.push("/Service/Food"), 1500);
+      setTimeout(() => router.push(`/Service/Food?userId=${encodeURIComponent(userId)}`));
+      
+    } catch (error) {
       console.error("Login error:", error);
 
-      if (error.name === "UserNotConfirmedException") {
-        setMessage("Please verify your email before logging in.");
-      } else if (error.name === "NotAuthorizedException") {
-        setMessage("Incorrect email or password.");
-      } else if (error.name === "UserNotFoundException") {
-        setMessage("No account found with this email.");
-      } else {
-        setMessage(error.message || "An unknown error occurred.");
-      }
+      if (error instanceof Error && "name" in error) {
+        const err = error as Error & { name?: string };
+        if (err.name === "UserNotConfirmedException") {
+          setMessage("Please verify your email before logging in.");
+        } else if (err.name === "NotAuthorizedException") {
+          setMessage("Incorrect email or password.");
+        } else if (err.name === "UserNotFoundException") {
+          setMessage("No account found with this email.");
+        } else {
+          setMessage(err.message || "An unknown error occurred.");
+        }
+      } 
     } finally {
       setLoading(false);
     }
@@ -74,7 +78,7 @@ export default function LogInPage() {
           />
         </div>
 
-      
+
         <div className="mb-3 relative">
           <label htmlFor="password" className="text-gray-800">
             Password
@@ -90,7 +94,7 @@ export default function LogInPage() {
             className="absolute right-3 top-1/2  cursor-pointer text-gray-500 mt-1"
             onClick={() => setShowPassword(!showPassword)}
           >
-            {showPassword ? <FaRegEyeSlash style={{ fontSize: '24px' }} /> : <FaRegEye style={{ fontSize: '24px' }}/> }
+            {showPassword ? <FaRegEyeSlash style={{ fontSize: '24px' }} /> : <FaRegEye style={{ fontSize: '24px' }} />}
           </span>
         </div>
 

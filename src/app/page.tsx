@@ -1,17 +1,7 @@
 'use client'                     // NEED THIS to be able to embed HTML in TSX file
-import React, { useState } from 'react';
-import CreateAccountForm from './Components/ui/createAccountForm'
-
-import axios from 'axios';
+import React from 'react';
 import Link from 'next/link';
 
-const instance = axios.create({
-  baseURL: 'https://hs26y2i773.execute-api.us-east-1.amazonaws.com/initial',
-});
-
-// const instance = axios.create({
-//   baseURL: 'https://sw77524xya.execute-api.us-east-1.amazonaws.com/dev',
-// });
 
 export default function HomePage() {
 

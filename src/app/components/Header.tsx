@@ -12,10 +12,7 @@ import { useRouter } from "next/navigation";
 
 export default function Header() {
   const router = useRouter();
-  const [isOpenNotification, setIsOpenNotification] = useState(false);
-  const handleClickNotificaiton = () => {
-    setIsOpen(!isOpenNotification);
-  };
+
 
   const [isOpen, setIsOpen] = useState(false);
   const handleClickMenu = () => {

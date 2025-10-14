@@ -12,15 +12,16 @@ const instance = axios.create({
 export default function IngredientTable({ userId }: { userId: string }) {
     const [food, setFood] = useState<Food[]>([]);
     const [isLoading, setIsLoading] = useState(true);
+   
 
     //Obtain food items
     useEffect(() => {
-        const id = userId || localStorage.getItem("userId");
-        if (!id) return;
+        const userid = userId || localStorage.getItem("userId");
+        if (!userid) return;
 
-        console.log("Fetching food for userId:", id);
-        
-        instance.post('/foodHandler', { action: "list", userId: parseInt(id) })
+        console.log("Fetching food for userId:", userid);
+
+        instance.post('/foodHandler', { action: "list", userId: parseInt(userid) })
             .then(response => {
                 // check  response format
                 console.log("Raw response:", response.data);
@@ -28,22 +29,23 @@ export default function IngredientTable({ userId }: { userId: string }) {
                 const data = response.data;
                 const foods = data.body?.foods || data.foods || [];
 
-                const foodlist: Food[] = foods.map((food: any) =>
-                    new Food(
-                        food.id.toString(),
-                        food.name,
-                        food.category,
-                        new Date(food.created_at),
-                        new Date(food.expire_date),
-                        food.quantity,
-                        food.unit
-                    )
-                );
+                const foodlist: Array<Food> = []
+                for (const item of foods) {
+                    foodlist.push(new Food(
+                        item.id.toString(),
+                        item.name,
+                        item.category,
+                        new Date(item.created_at),
+                        new Date(item.expire_date),
+                        item.quantity,
+                        item.unit
+                    ))
+                }
                 setFood(foodlist);
                 setIsLoading(false);
             })
             .catch(err => console.log(err));
-            setIsLoading(false);
+        setIsLoading(false);
     }, [userId]);
 
     //if "not yet set" then simply show "Loading..."
@@ -55,6 +57,9 @@ export default function IngredientTable({ userId }: { userId: string }) {
         return <div >No food added yet.</div>;
     }
 
+   
+
+    
     // Return ingredient-table
     return (
         <table className="w-full border-collapse">
@@ -100,18 +105,18 @@ export default function IngredientTable({ userId }: { userId: string }) {
                             {food.expirationDate.toLocaleDateString()}
                         </td>
                         <td className="px-4 py-3 text-gray-800">
-                        <div className="flex items-center justify-center gap-10">
-                            <button className="bg-amber-950 hover:bg-amber-500 text-white px-3 py-1 rounded">
-                                View Recipe
-                            </button>
-                            <Link href="/Service/Food/editFood" className="text-2xl text-amber-950 hover:text-amber-500">
-                                <FaEdit />
-                            </Link>
-                            <button className="text-2xl text-amber-950 hover:text-amber-500">
-                                <RiDeleteBin5Fill />
-                            </button>
-                        </div>
-                    </td>
+                            <div className="flex items-center justify-center gap-10">
+                                <button className="bg-amber-950 hover:bg-amber-500 text-white px-3 py-1 rounded">
+                                    View Recipe
+                                </button>
+                                <Link href="/Service/Food/editFood" className="text-2xl text-amber-950 hover:text-amber-500">
+                                    <FaEdit />
+                                </Link>
+                                <button className="text-2xl text-amber-950 hover:text-amber-500">
+                                    <RiDeleteBin5Fill />
+                                </button>
+                            </div>
+                        </td>
                     </tr>
                 ))}</tbody>
         </table>

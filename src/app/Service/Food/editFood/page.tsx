@@ -1,6 +1,7 @@
 'use client'                     // NEED THIS to be able to embed HTML in TSX file
 import Link from 'next/link';
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+//import { useState, useEffect } from 'react';
 import { IoChevronBackCircleOutline } from "react-icons/io5";
 
 export default function HomePage() {
