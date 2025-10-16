@@ -49,7 +49,7 @@ export default function IngredientTable({ userId }: { userId: string }) {
                 setIsLoading(false);
             })
             .catch(err => console.log(err));
-   
+
     }, [userId, redraw]);
 
     //if "not yet set" then simply show "Loading..."
@@ -70,9 +70,9 @@ export default function IngredientTable({ userId }: { userId: string }) {
             });
 
             if (response.status === 200) {
-                alert(foodName+' has been removed.');
+                alert(foodName + ' has been removed.');
                 andRefreshDisplay()
-            } 
+            }
         } catch (error) {
             console.error(error);
             alert('Error delete food');
@@ -129,11 +129,14 @@ export default function IngredientTable({ userId }: { userId: string }) {
                                 <button className="bg-amber-950 hover:bg-amber-500 text-white px-3 py-1 rounded">
                                     View Recipe
                                 </button>
-                                <Link href="/Service/Food/editFood" className="text-2xl text-amber-950 hover:text-amber-500">
+                                <Link
+                                    href={`/Service/Food/editFood?ingredientID=${food.ingredientID}&ingredientCategory=${encodeURIComponent(food.ingredientCategory)}&ingredientName=${encodeURIComponent(food.ingredientName)}&quantity=${food.quantity}&qtyUnit=${encodeURIComponent(food.qtyUnit)}&expirationDate=${food.expirationDate.toISOString().split('T')[0]}`}
+                                    className="text-2xl text-amber-950 hover:text-amber-500"
+                                >
                                     <FaEdit />
                                 </Link>
-                                <button className="text-2xl text-amber-950 hover:text-amber-500" 
-                                onClick={() => handleDelete(food.ingredientID, food.ingredientName)}>
+                                <button className="text-2xl text-amber-950 hover:text-amber-500"
+                                    onClick={() => handleDelete(food.ingredientID, food.ingredientName)}>
                                     <RiDeleteBin5Fill />
                                 </button>
                             </div>
