@@ -12,7 +12,10 @@ const instance = axios.create({
 export default function IngredientTable({ userId }: { userId: string }) {
     const [food, setFood] = useState<Food[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-   
+    const [redraw, forceRedraw] = React.useState(0);
+    const andRefreshDisplay = () => {
+        forceRedraw(redraw + 1)
+    }
 
     //Obtain food items
     useEffect(() => {
@@ -21,7 +24,8 @@ export default function IngredientTable({ userId }: { userId: string }) {
 
         console.log("Fetching food for userId:", userid);
 
-        instance.post('/foodHandler', { action: "list", userId: parseInt(userid) })
+
+        instance.post('/foodHandler', { action: "list", userId: userid })
             .then(response => {
                 // check  response format
                 console.log("Raw response:", response.data);
@@ -45,8 +49,8 @@ export default function IngredientTable({ userId }: { userId: string }) {
                 setIsLoading(false);
             })
             .catch(err => console.log(err));
-        setIsLoading(false);
-    }, [userId]);
+   
+    }, [userId, redraw]);
 
     //if "not yet set" then simply show "Loading..."
 
@@ -57,9 +61,25 @@ export default function IngredientTable({ userId }: { userId: string }) {
         return <div >No food added yet.</div>;
     }
 
-   
+    const handleDelete = async (ingredientID: string, foodName: string) => {
+        try {
+            const response = await instance.post('/foodHandler', {
+                action: "delete",
+                userId: userId,
+                id: ingredientID
+            });
 
-    
+            if (response.status === 200) {
+                alert(foodName+' has been removed.');
+                andRefreshDisplay()
+            } 
+        } catch (error) {
+            console.error(error);
+            alert('Error delete food');
+        }
+    };
+
+
     // Return ingredient-table
     return (
         <table className="w-full border-collapse">
@@ -112,7 +132,8 @@ export default function IngredientTable({ userId }: { userId: string }) {
                                 <Link href="/Service/Food/editFood" className="text-2xl text-amber-950 hover:text-amber-500">
                                     <FaEdit />
                                 </Link>
-                                <button className="text-2xl text-amber-950 hover:text-amber-500">
+                                <button className="text-2xl text-amber-950 hover:text-amber-500" 
+                                onClick={() => handleDelete(food.ingredientID, food.ingredientName)}>
                                     <RiDeleteBin5Fill />
                                 </button>
                             </div>
