@@ -14,12 +14,14 @@ const instance = axios.create({
 
 export default function CreateAccountForm() {
   const router = useRouter();
-  const [loading, setLoading] = useState(false);
+  //const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
   async function handleCreateAccount(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setMessage('');
+
     const formData = new FormData(e.currentTarget);
 
     try {
@@ -41,6 +43,7 @@ export default function CreateAccountForm() {
           autoSignIn: true,
         },
       });
+      setMessage("Sending verification code to your email address...");
 
       console.log("Signup success:", userId);
 
@@ -55,18 +58,18 @@ export default function CreateAccountForm() {
 
       if (dbResponse.data.statusCode === 200) {
         console.log("User stored successfully in database.");
+        
         router.push(`/Service/Auth/verifyEmail?email=${encodeURIComponent(email)}`);
       } else {
         console.error("Database error:", dbResponse.data);
         alert("Account created but failed to store in database.");
       }
 
-    } catch (error: any) {
-      if (error.name === "UsernameExistsException") {
-        console.error("This email is already registered.");
-        alert("An account with this email already exists. Please log in instead.");
-        return;
-      }
+    } catch (error: unknown) {
+      if (error instanceof Error && error.name === "UsernameExistsException") {
+      alert("An account with this email already exists. Please log in instead.");
+      return;
+    }
       console.error("Signup error:", error);
       alert(getErrorMessage(error));
     }
@@ -143,7 +146,11 @@ export default function CreateAccountForm() {
           </ul>
         </div>
 
-        <button
+        <button type='submit' className='mb-2 w-full bg-amber-950 text-white py-2 px-4 rounded-3xl hover:bg-amber-600 focus:outline-none'>
+          Create Account
+        </button>
+
+        {/* <button
           type="submit"
           disabled={loading}
           className={`w-full py-2 px-4 rounded-3xl focus:outline-none transition-all 
@@ -151,7 +158,7 @@ export default function CreateAccountForm() {
           `}
         >
           {loading ? "Creating Account..." : "Create Account"}
-        </button>
+        </button> */}
 
         {message && (
           <p className="text-center mt-4 text-sm text-gray-700">{message}</p>
