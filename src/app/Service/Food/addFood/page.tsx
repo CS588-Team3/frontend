@@ -69,7 +69,9 @@ function AddFoodPageContent() {
       <div className="w-full max-w-4xl flex">
         <button
           className="flex items-center gap-2 bg-amber-950 hover:bg-amber-500 text-white px-3 py-1 rounded w-fit"
-          onClick={() => router.back()}
+          onClick={() =>
+                        router.push(`/Service/Food?userId=${localStorage.getItem('userId')}&tab=Food`)
+                    }
         >
           <IoChevronBackCircleOutline className="text-xl" />
           Back to Food List

@@ -126,9 +126,12 @@ export default function IngredientTable({ userId }: { userId: string }) {
                         </td>
                         <td className="px-4 py-3 text-gray-800">
                             <div className="flex items-center justify-center gap-10">
-                                <button className="bg-amber-950 hover:bg-amber-500 text-white px-3 py-1 rounded">
+                                <Link
+                                    href={`/Service/RelativeRecipe?ingredientID=${food.ingredientID}&ingredientName=${encodeURIComponent(food.ingredientName)}&userId=${userId}`}
+                                    className="bg-amber-950 hover:bg-amber-500 text-white px-3 py-1 rounded"
+                                >
                                     View Recipe
-                                </button>
+                                </Link>
                                 <Link
                                     href={`/Service/Food/editFood?ingredientID=${food.ingredientID}&ingredientCategory=${encodeURIComponent(food.ingredientCategory)}&ingredientName=${encodeURIComponent(food.ingredientName)}&quantity=${food.quantity}&qtyUnit=${encodeURIComponent(food.qtyUnit)}&expirationDate=${food.expirationDate.toISOString().split('T')[0]}`}
                                     className="text-2xl text-amber-950 hover:text-amber-500"
@@ -144,5 +147,6 @@ export default function IngredientTable({ userId }: { userId: string }) {
                     </tr>
                 ))}</tbody>
         </table>
+
     )
 }
