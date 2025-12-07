@@ -24,21 +24,27 @@ export default function LogInPage() {
     const password = String(formData.get("password"));
 
     try {
-      await signOut({ global: true }).catch(() => {});
+      await signOut({ global: true }).catch(() => { });
       // Step 1: Sign in with AWS Cognito
       await signIn({ username: email, password });
 
       const currentUser = await getCurrentUser();
       const userId = currentUser.userId; //retrieve userID from Cognito 
       console.log("User signed in with ID:", userId);
-      // Save to localStorage
-      //localStorage.setItem("userId", userId);
+      // Save to localStorage 
+      //***
+      localStorage.setItem("userId", userId);
 
       // Step 2: Redirect to user dashboard
       setMessage("Login successful! Redirecting...");
-      //setTimeout(() => router.push("/Service/Food"), 1500);
-      setTimeout(() => router.push(`/Service/Food?userId=${encodeURIComponent(userId)}`));
-      
+
+      //*** 
+      setTimeout(() => {
+        router.push("/Service/Food");   
+      }, 500);
+
+  
+
     } catch (error) {
       console.error("Login error:", error);
 
@@ -53,7 +59,7 @@ export default function LogInPage() {
         } else {
           setMessage(err.message || "An unknown error occurred.");
         }
-      } 
+      }
     } finally {
       setLoading(false);
     }
