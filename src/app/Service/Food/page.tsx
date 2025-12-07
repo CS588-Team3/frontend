@@ -5,6 +5,7 @@ import IngredientTable from '../../Components/IngredientTable';
 import RecipeTable from '../../Components/RecipeTable';
 import MealTable from '../../Components/MealTable';
 import Header from '@/app/Components/Header';
+import AIRecipePage from '../../Components/AIRecipePage';
 import { useSearchParams } from 'next/navigation';
 
 function FoodPageContent() {
@@ -13,16 +14,14 @@ function FoodPageContent() {
   const [userId, setUserId] = useState('');
 
   useEffect(() => {
-    const userIdParam = searchParams.get('userId');
-    const tabParam = searchParams.get('tab');
-    if (userIdParam) {
-      setUserId(userIdParam);
-      localStorage.setItem('userId', userIdParam);
-    }
-    if (tabParam) {
-      setActiveTab(tabParam);
-    }
+    /*** */
+    const stored = localStorage.getItem("userId");
+    if (stored) setUserId(stored);
+    const tabParam = searchParams.get("tab");
+    if (tabParam) setActiveTab(tabParam);
   }, [searchParams]);
+
+
 
   const renderContent = () => {
     if (!userId)
@@ -33,6 +32,8 @@ function FoodPageContent() {
         return <IngredientTable userId={userId} />;
       case 'Recipe':
         return <RecipeTable userId={userId} />;
+      case 'AIRecipe':
+        return <AIRecipePage userId={userId} />;
       case 'Meal':
         return <MealTable userId={userId} />;
       default:
@@ -48,7 +49,7 @@ function FoodPageContent() {
 
 
   return (
-    <div className="min-h-screen bg-gray-100 flex flex-col">
+    <div className="min-h-screen bg-amber-50 flex flex-col">
       {/* --- Header --- */}
       <Header />
 
@@ -72,7 +73,7 @@ function FoodPageContent() {
                   }`}
               >
                 <span>{item.label}</span>
-                
+
               </button>
             ))}
           </nav>
@@ -89,7 +90,9 @@ function FoodPageContent() {
                   ? 'My Food List'
                   : activeTab === 'Recipe'
                     ? 'Recipe Recommendations'
-                    : 'My Meal List'}
+                    : activeTab === 'AIRecipe'
+                      ? 'Generate AI Recipes'
+                      : 'My Meal List'}
               </h3>
 
               {activeTab === 'Food' && (

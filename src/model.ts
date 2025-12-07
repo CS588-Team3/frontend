@@ -128,7 +128,7 @@ export class DBRecipeInstruction {
 
   constructor(
     id: number,
-    userId: number, 
+    userId: number,
     recipeId: number,
     title: string,
     image: string,
@@ -152,5 +152,40 @@ export class DBRecipeInstruction {
     this.usedIngredients = usedIngredients;
     this.missedIngredients = missedIngredients;
     this.source = source;
+  }
+}
+
+export class AIRecipe {
+  recipeId: number;
+  title: string;
+  summary: string;
+  readyInMinutes: number;
+  servings: number;
+  ingredients: string[];
+  instructions: string[];
+  missedIngredients: string[];
+  source: string;
+
+
+  constructor(
+    recipeId: number,
+    title: string,
+    summary: string,
+    readyInMinutes: number,
+    servings: number,
+    ingredients: string[],
+    instructions: string[],
+    missedIngredients: string[],
+    source: string
+  ) {
+    this.recipeId = recipeId;
+    this.title = title;
+    this.summary = summary;
+    this.readyInMinutes = readyInMinutes;
+    this.servings = servings;
+    this.ingredients = ingredients;
+    this.instructions = instructions;
+    this.missedIngredients = missedIngredients;
+    this.source = source
   }
 }
