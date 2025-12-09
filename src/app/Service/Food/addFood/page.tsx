@@ -1,5 +1,5 @@
 'use client'
-//import Link from 'next/link';
+
 import React, { ChangeEvent, FormEvent, useState, useEffect, Suspense } from 'react';
 import { IoChevronBackCircleOutline } from "react-icons/io5";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -10,11 +10,9 @@ const instance = axios.create({
 });
 
 function AddFoodPageContent() {
-
   const searchParams = useSearchParams();
   const [userId, setUserId] = useState<string | null>(null);
   const router = useRouter();
-
   const [formData, setFormData] = useState({
     category: "",
     name: "",
@@ -70,8 +68,8 @@ function AddFoodPageContent() {
         <button
           className="flex items-center gap-2 bg-amber-950 hover:bg-amber-500 text-white px-3 py-1 rounded w-fit"
           onClick={() =>
-                        router.push(`/Service/Food?userId=${localStorage.getItem('userId')}&tab=Food`)
-                    }
+            router.push(`/Service/Food?userId=${localStorage.getItem('userId')}&tab=Food`)
+          }
         >
           <IoChevronBackCircleOutline className="text-xl" />
           Back to Food List

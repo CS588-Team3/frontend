@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-
 import { RiDeleteBin5Fill } from "react-icons/ri";
 import { Meal } from "@/model"
 import Link from 'next/link';
@@ -8,8 +7,6 @@ import axios from "axios";
 const instance = axios.create({
     baseURL: 'https://ootq4q8t9d.execute-api.us-east-1.amazonaws.com/dev',
 });
-
-
 const instanceDelete = axios.create({
     baseURL: 'https://2zczpbvusf.execute-api.us-east-1.amazonaws.com/dev',
 });
@@ -23,13 +20,11 @@ export default function MealTable({ userId }: { userId: string }) {
     }
 
     //Obtain meal items
-    
     useEffect(() => {
         const userid = userId || localStorage.getItem("userId");
         if (!userid) return;
 
         console.log("Fetching meal for userId:", userid);
-
 
         instance.post('/listMeals', { userId: userid })
             .then(response => {
@@ -55,8 +50,6 @@ export default function MealTable({ userId }: { userId: string }) {
             .catch(err => console.log(err));
 
     }, [userId, redraw]);
-
-    //if "not yet set" then simply show "Loading..."
 
     if (isLoading) {
         return <div >Loading Meal List...</div>;

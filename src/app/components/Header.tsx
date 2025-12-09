@@ -1,5 +1,3 @@
-// 'use client'
-
 import Link from 'next/link';
 import { IoNotifications, IoMenu } from "react-icons/io5";
 import { signOut } from "aws-amplify/auth";
@@ -15,7 +13,6 @@ export default function Header() {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const menuRef = useRef<HTMLLIElement | null>(null);
-
   const [expiredCount, setExpiredCount] = useState(0);
   const [expiringCount, setExpiringCount] = useState(0);
 

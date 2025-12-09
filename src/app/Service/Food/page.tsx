@@ -14,7 +14,6 @@ function FoodPageContent() {
   const [userId, setUserId] = useState('');
 
   useEffect(() => {
-    /*** */
     const stored = localStorage.getItem("userId");
     if (stored) setUserId(stored);
     const tabParam = searchParams.get("tab");

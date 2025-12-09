@@ -1,4 +1,5 @@
 'use client';
+
 import React, { useState, useEffect, Suspense } from 'react';
 import { DBRecipeInstruction } from "@/model";
 import axios from "axios";
@@ -9,22 +10,14 @@ const instance = axios.create({
     baseURL: 'https://3gi63x6yl4.execute-api.us-east-1.amazonaws.com/dev',
 });
 
-
 function MyRecipePageContent() {
     const searchParams = useSearchParams();
     const router = useRouter();
-
     const mealID = searchParams.get("mealID");
-
     const [instruction, setInstruction] = useState<DBRecipeInstruction | null>(null);
     const [isLoading, setIsLoading] = useState(true);
 
-
-
-   
-
     useEffect(() => {
-
         // Fetch from DB
         instance.post('/getMealsDetail', { id: mealID })
             .then(response => {
@@ -69,7 +62,6 @@ function MyRecipePageContent() {
 
     return (
         <div className="bg-amber-50 min-h-screen w-full flex flex-col items-center gap-6">
-
             {/* Back Button */}
             <div className="w-full max-w-4xl flex">
                 <button

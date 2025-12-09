@@ -3,14 +3,12 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from 'next/navigation';
 import { IoChevronBackCircleOutline } from "react-icons/io5";
-// import { HiMiniCalendarDateRange } from "react-icons/hi2";
 import { RiDeleteBin5Fill } from "react-icons/ri";
 import axios from "axios";
 
 const notificationAPI = axios.create({
     baseURL: "https://66ypeoplob.execute-api.us-east-1.amazonaws.com/dev",
 });
-
 const instance = axios.create({
     baseURL: 'https://2npan3t75m.execute-api.us-east-1.amazonaws.com/dev',
 });
@@ -30,12 +28,10 @@ export default function NotificationPage() {
     const [userId, setUserId] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const router = useRouter();
-    // const userId = localStorage.getItem("userId");
     const [redraw, forceRedraw] = React.useState(0);
     const andRefreshDisplay = () => {
         forceRedraw(redraw + 1)
     }
-
 
     useEffect(() => {
         const userId = localStorage.getItem("userId");
@@ -59,7 +55,7 @@ export default function NotificationPage() {
         };
 
         fetchNotifications();
-        
+
     }, [redraw]);
 
     if (loading) {
@@ -152,7 +148,7 @@ export default function NotificationPage() {
                                         </li>
                                     ))}
                                 </ul>
-                  
+
                             )}
                         </section>
 
