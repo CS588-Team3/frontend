@@ -14,7 +14,6 @@ const instance = axios.create({
 
 export default function CreateAccountForm() {
   const router = useRouter();
-  //const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
@@ -47,7 +46,7 @@ export default function CreateAccountForm() {
 
       console.log("Signup success:", userId);
 
-      // Step 2: Store in your database via Lambda API
+      // Step 2: Store into database via Lambda API
       const dbResponse = await instance.post("/createAccount", {
         userId,
         firstName,
@@ -149,17 +148,7 @@ export default function CreateAccountForm() {
         <button type='submit' className='mb-2 w-full bg-amber-950 text-white py-2 px-4 rounded-3xl hover:bg-amber-600 focus:outline-none'>
           Create Account
         </button>
-
-        {/* <button
-          type="submit"
-          disabled={loading}
-          className={`w-full py-2 px-4 rounded-3xl focus:outline-none transition-all 
-            ${loading ? "bg-gray-400 cursor-not-allowed" : "bg-amber-950 text-white hover:bg-amber-600"}
-          `}
-        >
-          {loading ? "Creating Account..." : "Create Account"}
-        </button> */}
-
+        
         {message && (
           <p className="text-center mt-4 text-sm text-gray-700">{message}</p>
         )}

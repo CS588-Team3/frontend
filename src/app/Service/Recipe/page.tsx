@@ -1,16 +1,15 @@
 'use client';
+
 import React, { useState, useEffect, Suspense } from 'react';
 import { APIRecipeInstruction } from "@/model";
 import axios from "axios";
 import Image from "next/image";
-// import Header from '@/app/Components/Header';
 import { useSearchParams, useRouter } from "next/navigation";
 import { IoChevronBackCircleOutline } from "react-icons/io5";
 
 const instance = axios.create({
     baseURL: 'https://rpicaoezki.execute-api.us-east-1.amazonaws.com/dev',
 });
-
 const instanceSave = axios.create({
     baseURL: 'https://3hg1h9mhxe.execute-api.us-east-1.amazonaws.com/dev',
 });
@@ -19,13 +18,11 @@ function RecipePageContent() {
     const searchParams = useSearchParams();
     const from = searchParams.get("from");
     const router = useRouter();
-
     const recipeID = searchParams.get("recipeID");
     const recipeName = searchParams.get("recipeName") || "";
     const recipeImage = searchParams.get("recipeImage") || "";
     const source = searchParams.get("source") || "";
     const userId = searchParams.get("userId") || "";
-
 
     // Parse arrays
     const usedIngredients = JSON.parse(searchParams.get("usedIngredients") || "[]");

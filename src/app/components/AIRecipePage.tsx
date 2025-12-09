@@ -8,7 +8,6 @@ const instance = axios.create({
 const instanceFood = axios.create({
     baseURL: 'https://2npan3t75m.execute-api.us-east-1.amazonaws.com/dev',
 });
-
 const instanceSave = axios.create({
     baseURL: 'https://3hg1h9mhxe.execute-api.us-east-1.amazonaws.com/dev',
 });
@@ -17,7 +16,6 @@ const instanceSave = axios.create({
 interface AIRecipePageProps {
     userId: string;
 }
-
 interface FoodAPI {
     id: number | string;
     name: string;
@@ -27,7 +25,6 @@ interface FoodAPI {
     quantity: number;
     unit: string;
 }
-
 interface AIRecipeAPI {
     recipeId: number;
     title: string;
@@ -73,7 +70,6 @@ export default function AIRecipePage({ userId }: AIRecipePageProps) {
                         item.unit
                     );
                 });
-
                 setFood(foodList);
                 setIsLoadingFood(false);
             })
@@ -82,7 +78,6 @@ export default function AIRecipePage({ userId }: AIRecipePageProps) {
                 setIsLoadingFood(false);
             });
     }, [userId]);
-
 
     // ============ GENERATE AI RECIPES ============
     const handleAIGenerateRecipe = async () => {
@@ -96,9 +91,7 @@ export default function AIRecipePage({ userId }: AIRecipePageProps) {
                 userId: uid,
                 ingredients: selectedIngredients
             });
-
             const recipesData = response.data.recipes || [];
-
             const list: AIRecipe[] = recipesData.map((item: AIRecipeAPI) =>
                 new AIRecipe(
                     item.recipeId,
@@ -112,64 +105,51 @@ export default function AIRecipePage({ userId }: AIRecipePageProps) {
                     item.source
                 )
             );
-
             setRecipe(list);
         } catch (error) {
             console.error("AI Recipe Error:", error);
         }
-
         setIsLoadingRecipe(false);
     };
 
-
     const handleSave = async (r: AIRecipe) => {
-    setLoading(true);
-
-    try {
-        const response = await instanceSave.post('/saveRecipe', {
-            userId,
-            recipeId: r.recipeId,
-            title: r.title,
-            usedIngredients: r.ingredients,
-            missedIngredients: r.missedIngredients,
-            source: r.source,
-            instructions: r.instructions,
-            readyInMinutes: r.readyInMinutes,
-            servings: r.servings,
-            summary: r.summary
-        });
-
-        if (response.status === 200) {
-            alert(`${r.title} has been saved to My Meal List.`);
-            andRefreshDisplay();
+        setLoading(true);
+        try {
+            const response = await instanceSave.post('/saveRecipe', {
+                userId,
+                recipeId: r.recipeId,
+                title: r.title,
+                usedIngredients: r.ingredients,
+                missedIngredients: r.missedIngredients,
+                source: r.source,
+                instructions: r.instructions,
+                readyInMinutes: r.readyInMinutes,
+                servings: r.servings,
+                summary: r.summary
+            });
+            if (response.status === 200) {
+                alert(`${r.title} has been saved to My Meal List.`);
+                andRefreshDisplay();
+            }
+        } catch (err) {
+            console.error(err);
+            alert('Error saving recipe');
         }
-    } catch (err) {
-        console.error(err);
-        alert('Error saving recipe');
-    }
-
-    setLoading(false);
-};
-
-
+        setLoading(false);
+    };
 
     // ============ LOADING STATES ============
     if (isLoadingFood) {
         return <div className="p-4">Loading Food List...</div>;
     }
-
     if (!isLoadingFood && food.length === 0) {
         return <div className="p-4">No food added yet.</div>;
     }
 
-
     return (
         <div className="p-6">
-
-
             {/* INGREDIENT SELECTION */}
             <h2 className="text-xl font-semibold mb-3">Select Ingredients:</h2>
-
             <div className="grid grid-cols-3 gap-4 mb-6">
                 {food.map((f) => (
                     <label
@@ -182,7 +162,6 @@ export default function AIRecipePage({ userId }: AIRecipePageProps) {
                             checked={selectedIngredients.includes(f.ingredientName)}
                             onChange={(e) => {
                                 const value = e.target.value;
-
                                 setSelectedIngredients(prev =>
                                     prev.includes(value)
                                         ? prev.filter(item => item !== value)
@@ -190,12 +169,10 @@ export default function AIRecipePage({ userId }: AIRecipePageProps) {
                                 );
                             }}
                         />
-
                         <span className="font-medium">{f.ingredientName}</span>
                     </label>
                 ))}
             </div>
-
             {/* GENERATE BUTTON */}
             <button
                 className="px-4 py-2 bg-amber-600 text-white rounded hover:bg-amber-700 disabled:bg-gray-400"
@@ -204,7 +181,6 @@ export default function AIRecipePage({ userId }: AIRecipePageProps) {
             >
                 {isLoadingRecipe ? "AI is generating recipes, please wait for a few moment..." : "Generate AI Recipe"}
             </button>
-
             {/* GENERATED RECIPES */}
             {recipe.length > 0 && (
                 <div className="mt-10">
@@ -223,9 +199,6 @@ export default function AIRecipePage({ userId }: AIRecipePageProps) {
                                     <p><span className="font-semibold">Servings:</span> {r.servings}</p>
 
                                 </div>
-
-
-
                                 {/* Summary */}
                                 <div className="mb-8">
                                     <h2 className="text-xl font-semibold text-amber-800 mb-2">Summary</h2>
@@ -234,8 +207,6 @@ export default function AIRecipePage({ userId }: AIRecipePageProps) {
                                         dangerouslySetInnerHTML={{ __html: r.summary }}
                                     />
                                 </div>
-
-
                                 {/* Steps */}
                                 <div>
                                     <h2 className="text-xl font-semibold text-amber-800 mb-3">Steps</h2>
@@ -255,7 +226,6 @@ export default function AIRecipePage({ userId }: AIRecipePageProps) {
                                             ))}
                                     </ol>
                                 </div>
-
                                 {/* Save Button */}
                                 <div>
                                     <button
@@ -265,17 +235,11 @@ export default function AIRecipePage({ userId }: AIRecipePageProps) {
                                         {loading ? "Saving..." : "+ Save to My Meal List"}
                                     </button>
                                 </div>
-
-
-
                             </div>
                         ))}
                     </div>
                 </div>
             )}
-
         </div>
     );
-
-
 }

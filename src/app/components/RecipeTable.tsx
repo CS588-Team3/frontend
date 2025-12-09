@@ -74,7 +74,7 @@ export default function RecipeTable({ userId }: { userId: string }) {
                 // Compute hash of new data
                 const newHash = generateHash(JSON.stringify(list));
 
-                // If cache exists and data is unchanged → don't update UI
+                // If cache exists and data is unchanged: don't update UI
                 if (cached && cachedHash === newHash) {
                     console.log("No new recipe updates. Cache is fresh.");
                     return;

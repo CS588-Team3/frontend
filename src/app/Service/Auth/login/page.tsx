@@ -9,7 +9,6 @@ import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 
 export default function LogInPage() {
   const router = useRouter();
-
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -32,19 +31,14 @@ export default function LogInPage() {
       const userId = currentUser.userId; //retrieve userID from Cognito 
       console.log("User signed in with ID:", userId);
       // Save to localStorage 
-      //***
       localStorage.setItem("userId", userId);
 
       // Step 2: Redirect to user dashboard
       setMessage("Login successful! Redirecting...");
 
-      //*** 
       setTimeout(() => {
-        router.push("/Service/Food");   
+        router.push("/Service/Food");
       }, 500);
-
-  
-
     } catch (error) {
       console.error("Login error:", error);
 
@@ -84,7 +78,6 @@ export default function LogInPage() {
           />
         </div>
 
-
         <div className="mb-3 relative">
           <label htmlFor="password" className="text-gray-800">
             Password
@@ -119,7 +112,7 @@ export default function LogInPage() {
         )}
 
         <p className="text-base mt-6 text-center">
-          Don’t have an account yet?{" "}
+          Don't have an account yet?{" "}
           <Link href="/Service/Auth/createAccount" className="text-blue-500 hover:underline">
             Register Now
           </Link>

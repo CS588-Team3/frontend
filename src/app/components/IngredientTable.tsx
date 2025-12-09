@@ -8,20 +8,19 @@ import axios from "axios";
 const instance = axios.create({
     baseURL: 'https://2npan3t75m.execute-api.us-east-1.amazonaws.com/dev',
 });
-
 const instance_Notification = axios.create({
     baseURL: 'https://66ypeoplob.execute-api.us-east-1.amazonaws.com/dev',
 });
 
 interface NotificationItem {
-  id: number;                 // e.g., 31
-  name: string;               // e.g., "Apple"
-  category: string;           // e.g., "Fruit"
-  quantity: number;           // e.g., 2.0
-  unit: string | null;        // e.g., null
-  expire_date: string;        // ISO string date, e.g., "2025-10-30"
-  status: "expired" | "expiring soon"; // either "expired" or "expiring soon"
-  days_left: number;          // e.g., -31
+  id: number;                 
+  name: string;               
+  category: string;          
+  quantity: number;           
+  unit: string | null;        
+  expire_date: string;       
+  status: "expired" | "expiring soon"; 
+  days_left: number;         
 }
 
 export default function IngredientTable({ userId }: { userId: string }) {
@@ -158,20 +157,6 @@ export default function IngredientTable({ userId }: { userId: string }) {
                         <td className="px-4 py-3 text-gray-800 text-sm">
                             {food.qtyUnit}
                         </td>
-                        {/* <td className="px-4 py-3 text-gray-800 text-sm">
-                            {food.expirationDate.toLocaleDateString()}
-                        </td> */}
-                        {/* <td
-                            className={
-                                `px-4 py-3 text-sm ` +
-                                (statusMap[food.ingredientID] === "expired"
-                                    ? "text-red-600 "
-                                    : statusMap[food.ingredientID] === "expiring_soon"
-                                        ? "text-orange-500 "
-                                        : "text-gray-800"
-                                )
-                            }
-                        > */}
                         <td className="px-4 py-3 text-gray-800 text-sm">
                             {food.expirationDate.toLocaleDateString()}
                         </td>

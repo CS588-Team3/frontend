@@ -1,8 +1,8 @@
 'use client';
+
 import Link from 'next/link';
 import React, { useState, useEffect, Suspense } from 'react';
 import { APIRecipe } from "@/model";
-
 import Image from "next/image";
 import { useSearchParams, useRouter } from 'next/navigation';
 import { IoChevronBackCircleOutline } from "react-icons/io5";
@@ -12,16 +12,13 @@ const instance = axios.create({
     baseURL: 'https://ef64mw8cgc.execute-api.us-east-1.amazonaws.com/dev',
 });
 
-
 function RelativeRecipePageContent() {
     const searchParams = useSearchParams();
     const userId = searchParams.get("userId") || "";
-
     const ingredientName = searchParams.get("ingredientName") || "";
     console.log(ingredientName)
     const [recipe, setRecipe] = useState<APIRecipe[]>([]);
     const [isLoading, setIsLoading] = useState(true);
-
     const router = useRouter();
 
     console.log("searchParams entries:", [...searchParams.entries()]);
